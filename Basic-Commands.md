@@ -46,3 +46,127 @@ Optional Parameters For Dimensions:
 
 `HAS_NULL` - use this parameter if your dimension can store null values. 
 
+## Example
+
+For our dummy cube, the create statement would be as follows:
+
+```
+CREATE LOCAL cube chess [
+                         nationality 200:4 labeled,
+                         gender 2:1 labeled,
+                         age 100:10
+                         ] 
+                        (
+                         name string, 
+                         match_wins, 
+                         time_wins,
+                         match_losses, 
+                         time_losses, 
+                         draws
+                         );
+```
+
+Where 'chess' is the name of the cube, 'nationality', 'gender', and 'age' are dimensions of the cube and 'name', 'match_wins', 'time_wins', etc. are metrics. 
+
+The first value in the dimension array ('200' in the first dimension above) represents the cardinality of that dimension (the maximum unique values, we chose 200 because there are around 200 possible countries on earth). The second value in the dimension array ('4' in the first dimension above) represents the brick size of that dimension. The brick size is how many pieces of data are stored in each brick, in other words, how many different intersections of the dimension with a metric are stored in each brick.  
+  
+  
+  
+  
+  
+  
+
+
+
+
+
+
+
+
+# Select Queries
+
+## Synopsis
+
+```
+SELECT [ DISTINCT ] projecion_expr_list [, ...]
+[ FROM from_item [, ...] ]
+[ WHERE condition ]
+[ GROUP BY grouping_element [, ...] ]
+[ HAVING condition]
+[ ORDER BY expression [, ...] ]
+[ LIMIT [ count | ALL ] ]
+[ OFFSET count ]
+```
+
+
+
+## Example
+
+For example in our dummy table, you could select all female players with 10 or more match wins:
+
+`SELECT * FROM chess WHERE gender = 'F' HAVING match_wins > 9;`
+
+Or to select only the first 5 male chess players in alphabetical order:
+
+`SELECT * FROM chess WHERE gender = 'M' ORDER BY name LIMIT 5;`
+
+# Insert Statements
+
+## Synopsis
+
+`INSERT INTO table_name [ ( column [, ... ] ) ] query`
+
+
+
+# Example
+
+For example if you had a second cube called new_chess_players and you wanted to insert all the rows from that cube into our dummy table, the command would be as follows:
+
+`INSERT INTO chess SELECT * FROM new_chess_players;`
+
+# Delete Statements
+
+## Synopsis
+
+`DELETE FROM cube_name [, ...] [WHERE]`
+
+## Description
+
+Deletes are only supported if you are deleting entire bricks of data. So if you are just trying to delete rows that match a given WHERE clause, the delete will likely get rejected unless the dimension are filtering for has a cardinality of 1. If you don't specify a WHERE, you will simply delete all the rows in the cube.
+
+
+## Example
+To delete every row from our 'chess' cube:
+
+DELETE FROM chess;
+
+
+[edit]Swap Statements
+
+[edit]Synopsis
+
+SWAP cubes name, name
+
+
+
+[edit]Example
+If you wanted to swap the rows of the cubes named chess with the rows of the cube new_chess_players, the command would be:
+
+SWAP cubes chess, new_chess_players;
+
+
+
+[edit]Alter Statements
+
+[edit]Synopsis
+ALTER cube name RENAME TO name
+
+
+
+[edit]Example
+To change the name of the cube new_chess_players to be old_chess_players the command would be: ALTER cube new_chess_players RENAME TO old_chess_players
+
+
+
+
+
