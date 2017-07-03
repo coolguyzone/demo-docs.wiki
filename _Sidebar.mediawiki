@@ -4,7 +4,7 @@
 * [[Getting-Started | Getting Started]]
 * '''User's Guide''' 
 ** [[Basic-Commands | Basic Commands]]
-** [[Loading-Data | Loading Data Into Cubrick]]
+** [[Loading-Data-Into-Cubrick | Loading Data Into Cubrick]]
 ** [[Client-Tools | Client Tools]]
 * [[Cubrick-Secrity | Cubrick Security]]
 *[[Cubrick-Architecture | Cubrick Architecture]] 
