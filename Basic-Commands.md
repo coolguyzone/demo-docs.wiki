@@ -138,33 +138,36 @@ Deletes are only supported if you are deleting entire bricks of data. So if you 
 ## Example
 To delete every row from our 'chess' cube:
 
-DELETE FROM chess;
+`DELETE FROM chess;`
 
 
-[edit]Swap Statements
+# Swap Statements
 
-[edit]Synopsis
+## Synopsis
 
-SWAP cubes name, name
+`SWAP cubes name, name`
 
 
 
-[edit]Example
+## Example
+
 If you wanted to swap the rows of the cubes named chess with the rows of the cube new_chess_players, the command would be:
 
-SWAP cubes chess, new_chess_players;
+`SWAP cubes chess, new_chess_players;`
 
 
 
-[edit]Alter Statements
+# Alter Statements
 
-[edit]Synopsis
-ALTER cube name RENAME TO name
+## Synopsis
+`ALTER cube name RENAME TO name`
 
 
 
-[edit]Example
-To change the name of the cube new_chess_players to be old_chess_players the command would be: ALTER cube new_chess_players RENAME TO old_chess_players
+## Example
+To change the name of the cube new_chess_players to be old_chess_players the command would be: 
+
+`ALTER cube new_chess_players RENAME TO old_chess_players;`
 
 
 
