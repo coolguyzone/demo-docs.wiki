@@ -328,3 +328,71 @@ WARMUP cube_name
 
 <br>
 
+`COMMIT` - Commits a transaction.
+
+<br>
+
+`BACKUP` - Creates a new backup. Usage:
+```
+BACKUP [cube_name]
+```
+
+`DELETE_BACKUP` - Deletes a backup. Usage:
+```
+DELETE_BACKUP cube_name backup_ID [backup_name]
+```
+Where `backup_ID` is -1 or a rocksDB backup ID, and `backup_name` is a backup file name for a rocksDB backup.
+
+<br>
+
+`SET_MEM_LIMIT` - Set a per-query memory threshold. Usage:
+```
+SET_MEM_LIMIT memory_limit
+```
+
+<br>
+
+`REPEAT` - Repeats a command N times. Usage:
+```
+REPEAT N SELECT * FROM cube_name
+```
+
+<br>
+
+`BEGIN` - Starts a transaction.
+
+<br>
+
+`ROLLBACK` - Rolls back a transaction. Usage:
+```
+ROLLBACK transaction_number
+```
+
+<br>
+
+# Admin Commands
+
+<br>
+
+The commands below are for admin users only.
+
+<br>
+
+`GRANT` - Grants users access to a certain schema. Usage:
+```
+GRANT [role name] [read/write/readwrite] [cube_name]
+```
+
+<br>
+
+`ADDROLE` - Creates a new role. Usage:
+```
+ADDROLE role_name
+```
+
+<br>
+
+`ASSIGN` - Assigns users to a role. Usage:
+```
+ASSIGN user_name role_name
+```
