@@ -4,7 +4,13 @@
 * [[Getting-Started | Getting Started]]
 * '''User's Guide''' 
 ** [[Basic-Commands | Basic Commands]]
+** [[Creatng-A-Cube | Creating A Cube]]
 ** [[Loading-Data-Into-Cubrick | Loading Data Into Cubrick]]
+** [[Navigating-CQL | Navigating CQL]]
+** [[Retrieving-Info | Retrieving Info]]
+** [[Data-Manipulation | Data Manipulation]]
+** [[Admin-Tools | Admin Tools]]
+** [[Rollups | Rollups]]
 ** [[Client-Tools | Client Tools]]
 * [[Cubrick-Secrity | Cubrick Security]]
 *[[Cubrick-Architecture | Cubrick Architecture]] 
