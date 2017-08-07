@@ -170,6 +170,28 @@ To change the name of the cube new_chess_players to be old_chess_players the com
 `ALTER cube new_chess_players RENAME TO old_chess_players;`
 
 
+# Joins
+
+## Synopsis
+
+```
+SELECT cube1.dimension
+FROM cube1
+INNER JOIN cube2
+ON cube1.dimension - cube2.dimension
+```
+## Description
+
+Currently joins are only supported on dimensions. These must be inner-joins and cannot be performed on labeled dimensions. 
+
+
+##Example
+
+The only non-labeled dimension in our dummy table is age. If we had two cubes that both used this age dimension, we could do an inner join like so:
+
+`SELECT chess.age FROM chess INNER JOIN chess2 ON chess.age = chess2.age`
+
+
 
 
 
